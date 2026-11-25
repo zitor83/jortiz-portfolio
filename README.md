@@ -19,15 +19,16 @@ La página está construida con HTML y CSS, con un diseño moderno y adaptable p
 
 - HTML5
 - CSS3
-- JavaScript básico para navegación móvil
+- JavaScript básico para la navegación móvil, la sección activa del menú y las animaciones de entrada
 - Font Awesome para iconos
 - Formspree para el envío de mensajes del formulario
 
 ## Estructura del proyecto
 
 - `index.html` — estructura principal del sitio
-- `css/style.css` — estilos principales del portfolio
-- `css/general.css` — estilos generales y utilidades
+- `css/general.css` — variables (colores, espaciado, radios), tipografía base y utilidades
+- `css/style.css` — estilos de cada sección del portfolio
+- `js/main.js` — menú móvil, sección activa y animaciones al hacer scroll
 - `img/` — imágenes, logos y recursos visuales
 - `docs/` — archivos PDF del CV
 
