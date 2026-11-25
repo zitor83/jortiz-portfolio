@@ -376,6 +376,62 @@ textarea:focus-visible {
 }
 
 /* =========================================
+   Certificaciones (dentro de Formación)
+   ========================================= */
+.subsection-title {
+    font-family: var(--font-mono);
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: center;
+    margin: var(--space-xl) 0 var(--space-m);
+}
+
+.cert-grid {
+    list-style: none;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: var(--space-s);
+}
+
+.cert-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 1.6rem 2rem;
+}
+
+.cert-card i {
+    flex-shrink: 0;
+    width: 4rem;
+    font-size: 2.6rem;
+    text-align: center;
+    color: var(--color-accent);
+}
+
+.cert-name {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-primary);
+    margin: 0 0 0.2rem;
+}
+
+.cert-issuer {
+    font-size: 1.4rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* =========================================
    Habilidades
    ========================================= */
 .skill-groups {
@@ -738,7 +794,8 @@ textarea:focus-visible {
         font-size: 1.7rem;
     }
 
-    .projects-grid {
+    .projects-grid,
+    .cert-grid {
         grid-template-columns: 1fr;
     }
 
