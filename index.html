@@ -1,397 +1,386 @@
 <!DOCTYPE html>
-<!-- saved from url=(0019)https://jortiz.dev/ -->
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>José Antonio Ortiz · Desarrollador backend Java</title>
+    <meta name="description"
+        content="Portfolio de José Antonio Ortiz Sánchez, desarrollador backend con Java y Spring Boot en Málaga. Proyectos, experiencia y contacto.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jortiz.dev/">
+    <meta property="og:title" content="José Antonio Ortiz · Desarrollador backend Java">
+    <meta property="og:description"
+        content="Desarrollador backend con Java y Spring Boot. Proyectos, experiencia y contacto.">
+    <meta property="og:image" content="https://jortiz.dev/img/projects/foto-perfil.jpeg">
+
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%23C9C418'%3EJO%3C/text%3E%3C/svg%3E">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="css/style.css">
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/style.css">
 
-
-    <title>Portfolio</title>
+    <script src="js/main.js" defer></script>
 </head>
 
-<body>
+<body id="top">
 
-    <header class="line-white">
-        <div class="container">
-            <div>
-                <nav data-nav-public="" aria-label="Navegación principal">
-                    <button class="nav-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false"
-                        aria-controls="public-nav-list">
-                        <span class="nav-toggle-line"></span>
-                        <span class="nav-toggle-line"></span>
-                        <span class="nav-toggle-line"></span>
-                    </button>
+    <header class="site-header">
+        <nav class="site-nav" data-nav-public aria-label="Navegación principal">
+            <div class="container nav-inner">
+                <a class="nav-brand" href="#top">José Ortiz</a>
 
-                    <ul id="public-nav-list">
-                        <li><a href="https://jortiz.dev/">Inicio</a></li>
-                        <li><a href="https://jortiz.dev/#education">Educación</a></li>
-                        <li><a href="https://jortiz.dev/#skills">Habilidades</a></li>
-                        <li><a href="https://jortiz.dev/#experience">Experiencia</a></li>
-                        <li><a href="https://jortiz.dev/#projects">Proyectos</a></li>
-                        <li><a href="https://jortiz.dev/#contact">Contacto</a></li>
+                <button class="nav-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false"
+                    aria-controls="public-nav-list">
+                    <span class="nav-toggle-line"></span>
+                    <span class="nav-toggle-line"></span>
+                    <span class="nav-toggle-line"></span>
+                </button>
 
-
-
-                    </ul>
-
-                    <script>
-                        document.addEventListener('DOMContentLoaded', function () {
-                            var nav = document.querySelector('nav[data-nav-public]');
-                            if (!nav) return;
-
-                            var toggleButton = nav.querySelector('.nav-toggle');
-                            var menuList = nav.querySelector('#public-nav-list');
-                            if (!toggleButton || !menuList) return;
-
-                            function closeMenu() {
-                                menuList.classList.remove('active');
-                                toggleButton.setAttribute('aria-expanded', 'false');
-                            }
-
-                            toggleButton.addEventListener('click', function () {
-                                var isActive = menuList.classList.toggle('active');
-                                toggleButton.setAttribute('aria-expanded', String(isActive));
-                            });
-
-                            menuList.querySelectorAll('a').forEach(function (link) {
-                                link.addEventListener('click', function () {
-                                    if (window.innerWidth <= 768) {
-                                        closeMenu();
-                                    }
-                                });
-                            });
-
-                            window.addEventListener('resize', function () {
-                                if (window.innerWidth > 768) {
-                                    closeMenu();
-                                }
-                            });
-
-                            var revealElements = document.querySelectorAll(
-                                'main section, .timeline-item, .skill-card, .project-card'
-                            );
-
-                            if ('IntersectionObserver' in window) {
-                                var revealObserver = new IntersectionObserver(function (entries, observer) {
-                                    entries.forEach(function (entry) {
-                                        if (!entry.isIntersecting) return;
-
-                                        entry.target.classList.add('visible');
-                                        observer.unobserve(entry.target);
-                                    });
-                                }, {
-                                    rootMargin: '0px 0px -10% 0px',
-                                    threshold: 0.1
-                                });
-
-                                revealElements.forEach(function (element, index) {
-                                    element.classList.add('reveal');
-
-                                    if (element.classList.contains('skill-card') || element.classList.contains('project-card')) {
-                                        element.style.setProperty('--reveal-delay', (index % 4) * 80 + 'ms');
-                                    }
-
-                                    revealObserver.observe(element);
-                                });
-                            } else {
-                                revealElements.forEach(function (element) {
-                                    element.classList.add('visible');
-                                });
-                            }
-
-                            var heroSection = document.querySelector('.hero-section');
-                            if (heroSection) {
-                                heroSection.classList.add('hero-animate');
-                            }
-                        });
-                    </script>
-                </nav>
+                <ul id="public-nav-list">
+                    <li><a href="#about">Sobre mí</a></li>
+                    <li><a href="#education">Formación</a></li>
+                    <li><a href="#skills">Habilidades</a></li>
+                    <li><a href="#experience">Experiencia</a></li>
+                    <li><a href="#projects">Proyectos</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
             </div>
-            <div>
-                <div class="hero-section">
+        </nav>
 
-                    <div class="hero-text">
-                        <span class="hero-greeting">Hola, soy</span>
-                        <h1 class="hero-name">José Antonio Ortiz Sánchez</h1>
-                        <p class="hero-title">Java Backend Developer · Java 21 · Spring Boot 3 · APIs REST ·
-                            Arquitectura por capas / MVC</p>
+        <div class="container hero-section">
+            <div class="hero-text">
+                <span class="hero-greeting">Hola, soy</span>
+                <h1 class="hero-name">José Antonio Ortiz Sánchez</h1>
+                <p class="hero-title">Desarrollador backend · Java y Spring Boot</p>
+                <p class="hero-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Málaga</p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">Ver proyectos</a>
+                    <div class="action-group">
+                        <a href="https://www.linkedin.com/in/jose-antonio-ortiz-sanchez/" target="_blank"
+                            rel="noopener noreferrer" class="btn-secondary">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+                        </a>
+                        <a href="https://github.com/zitor83" target="_blank" rel="noopener noreferrer"
+                            class="btn-secondary">
+                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                        </a>
+                        <a href="docs/CV_JoseOrtiz_OnePage.pdf" class="btn-secondary" download>
+                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> CV (ES)
+                        </a>
+                        <a href="docs/CV_EN_JoseOrtiz_OnePage.pdf" class="btn-secondary" download>
+                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> CV (EN)
+                        </a>
                     </div>
-
-                    <div class="profile-image-container">
-                        <img src="img/projects/foto-perfil.jpeg"
-                            alt="Fotografía de perfil de José Antonio Ortiz Sánchez" class="profile-picture">
-                    </div>
-
-                    <div class="hero-actions">
-                        <div class="action-group">
-                            <a href="https://www.linkedin.com/in/jose-antonio-ortiz-sanchez/" target="_blank"
-                                rel="noopener noreferrer" class="btn-secondary">
-                                <i class="fab fa-linkedin"></i> LinkedIn
-                            </a>
-                            <a href="https://github.com/zitor83" target="_blank" rel="noopener noreferrer"
-                                class="btn-secondary">
-                                <i class="fab fa-github"></i> GitHub
-                            </a>
-                            <a href="docs/CV_JoseOrtiz_OnePage.pdf" class="btn-secondary" download="">
-                                <i class="fa-solid fa-file-pdf"></i> CV (ES)
-                            </a>
-                            <a href="docs/CV_EN_JoseOrtiz_OnePage.pdf" class="btn-secondary" download="">
-                                <i class="fa-solid fa-file-pdf"></i> CV (EN)
-                            </a>
-                        </div>
-
-                        <div class="main-cta">
-                            <a href="https://jortiz.dev/#projects" class="btn-primary">
-                                MIS PROYECTOS
-                            </a>
-                        </div>
-                    </div>
-
                 </div>
+            </div>
+
+            <div class="profile-image-container">
+                <img src="img/projects/foto-perfil.jpeg" alt="Fotografía de José Antonio Ortiz Sánchez"
+                    class="profile-picture" width="260" height="260">
             </div>
         </div>
     </header>
 
     <main>
-
         <div class="container">
-            <div class="line-white">
-                <section id="about">
-                    <h2>SOBRE MI</h2>
-                    <p>Perfil híbrido que combina la visión estratégica de la Diplomatura en Empresariales con la
-                        especialización técnica en desarrollo Backend. Más de 10 años liderando equipos en entornos de
-                        alta presión, ahora enfocado en construir arquitecturas robustas con Java y Spring Boot.</p>
-                    <a href="https://jortiz.dev/#projects" class="about-button">
-                        Estos son mis proyectos
-                    </a>
 
-                </section>
-            </div>
-            <div class="line-white">
-                <section id="education">
-                    <h2>Educación</h2>
-                    <div class="education-timeline">
-                        <div class="timeline-item">
-                            <h3>Programa Backend Java con GenAI</h3>
-                            <p class="timeline-date">Accenture - Programa Tu Futuro · Primera edición · Junio de 2026
-                            </p>
-                        </div>
-                        <div class="timeline-item">
-                            <h3>Bootcamp Java Full Stack</h3>
-                            <p class="timeline-date">Fundación Esplai - Tech Talent Málaga · Marzo - Junio de 2026</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h3>Desarrollo de Aplicaciones Web (DAW) - CESUR</h3>
-                            <p class="timeline-date">Octubre de 2025 - Junio de 2027 · En curso</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h3>IFCD0112 - Programación con Lenguajes Orientados a Objetos y Bases de Datos Relacionales
-                            </h3>
-                            <p class="timeline-date">CPIFP Alan Turing · Abril - Diciembre de 2025</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h3>Diplomatura en Ciencias Empresariales</h3>
-                            <p class="timeline-date">Universidad de Málaga</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h3>Inglés - C1</h3>
-                            <p class="timeline-date">EOI Málaga</p>
-                        </div>
+            <section id="about" class="section">
+                <h2>Sobre mí</h2>
+                <div class="about-text">
+                    <p>Pasé diez años organizando equipos y operaciones en hostelería. En 2025 di el salto al
+                        desarrollo de software y me centré en el backend con Java y Spring Boot: diseñar APIs,
+                        modelar datos y dejar el código fácil de mantener para quien venga detrás.</p>
+                    <p>De la Diplomatura en Empresariales y de esos años gestionando equipos me quedo con algo que
+                        aplico al programar: entender primero qué necesita el negocio y después decidir cómo
+                        construirlo.</p>
+                </div>
+            </section>
+
+            <section id="education" class="section">
+                <h2>Formación</h2>
+                <ol class="timeline">
+                    <li class="timeline-item">
+                        <p class="timeline-date">Oct 2025 – Jun 2027 · En curso</p>
+                        <h3>Desarrollo de Aplicaciones Web (DAW)</h3>
+                        <p class="timeline-place">CESUR</p>
+                    </li>
+                    <li class="timeline-item">
+                        <p class="timeline-date">Jun 2026</p>
+                        <h3>Programa Backend Java con GenAI</h3>
+                        <p class="timeline-place">Accenture · Programa Tu Futuro (primera edición)</p>
+                    </li>
+                    <li class="timeline-item">
+                        <p class="timeline-date">Mar 2026 – Jun 2026</p>
+                        <h3>Bootcamp Java Full Stack</h3>
+                        <p class="timeline-place">Fundación Esplai · Tech Talent Málaga</p>
+                    </li>
+                    <li class="timeline-item">
+                        <p class="timeline-date">Abr 2025 – Dic 2025</p>
+                        <h3>IFCD0112 · Programación con lenguajes orientados a objetos y bases de datos relacionales
+                        </h3>
+                        <p class="timeline-place">CPIFP Alan Turing</p>
+                    </li>
+                    <li class="timeline-item">
+                        <h3>Diplomatura en Ciencias Empresariales</h3>
+                        <p class="timeline-place">Universidad de Málaga</p>
+                    </li>
+                    <li class="timeline-item">
+                        <h3>Inglés C1</h3>
+                        <p class="timeline-place">EOI Málaga</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="skills" class="section">
+                <h2>Habilidades</h2>
+                <div class="skill-groups">
+                    <div class="skill-group">
+                        <h3>Backend</h3>
+                        <ul class="skill-list">
+                            <li class="skill-card"><img src="img/logos/java.png" alt="" width="32" height="32"
+                                    loading="lazy">Java 21</li>
+                            <li class="skill-card"><img src="img/logos/spring.svg" alt="" width="32" height="32"
+                                    loading="lazy">Spring Boot</li>
+                            <li class="skill-card"><img src="img/logos/servidor-sql.png" alt="" width="32"
+                                    height="32" loading="lazy">SQL</li>
+                            <li class="skill-card"><img src="img/logos/postgre.png" alt="" width="32" height="32"
+                                    loading="lazy">PostgreSQL</li>
+                        </ul>
                     </div>
-                </section>
-            </div>
-            <div class="line-white">
-                <section id="skills">
-                    <h2>Habilidades</h2>
-                    <div class="skills-grid">
-                        <div class="skill-card">
-                            <img src="img/logos/java.png" alt="Java 21">
-                            <h3>Java 21</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/spring.svg" alt="Spring Boot 3">
-                            <h3>Spring Boot 3</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/html-5.png" alt="HTML-5">
-                            <h3>HTML-5</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/css-3.png" alt="CSS">
-                            <h3>CSS</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/js.png" alt="JavaScript">
-                            <h3>JavaScript</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/angular.png" alt="Angular">
-                            <h3>Angular</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/postgre.png" alt="PostgreSQL">
-                            <h3>PostgreSQL</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/servidor-sql.png" alt="SQL">
-                            <h3>SQL</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/docker.svg" alt="Docker">
-                            <h3>Docker</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/github.png" alt="Git y GitHub">
-                            <h3>Git / GitHub</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/equipo.svg" alt="Liderazgo de Equipos">
-                            <h3>Liderazgo de Equipos</h3>
-                        </div>
-                        <div class="skill-card">
-                            <img src="img/logos/negocio.svg" alt="Gestión de Negocio">
-                            <h3>Gestión de Negocio</h3>
-                        </div>
+                    <div class="skill-group">
+                        <h3>Frontend</h3>
+                        <ul class="skill-list">
+                            <li class="skill-card"><img src="img/logos/html-5.png" alt="" width="32" height="32"
+                                    loading="lazy">HTML</li>
+                            <li class="skill-card"><img src="img/logos/css-3.png" alt="" width="32" height="32"
+                                    loading="lazy">CSS</li>
+                            <li class="skill-card"><img src="img/logos/js.png" alt="" width="32" height="32"
+                                    loading="lazy">JavaScript</li>
+                            <li class="skill-card"><img src="img/logos/angular.png" alt="" width="32" height="32"
+                                    loading="lazy">Angular</li>
+                        </ul>
                     </div>
-                </section>
-            </div>
-            <div class="line-white">
-                <section id="experience">
-                    <h2>Experiencia</h2>
-                    <div class="experience-timeline">
-                        <div class="timeline-item">
-                            <h3>Desarrollador de Software en Prácticas (Frontend &amp; Automatización)</h3>
-                            <p class="timeline-date">Aliquindoi · Noviembre 2025 - Diciembre 2025 · Málaga</p>
-                            <p>Participación en desarrollo frontend con Angular y TypeScript, integración de APIs REST,
-                                automatización con n8n, gestión de datos SQL, Git, debugging, testing y documentación
-                                técnica.</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h3>Especialista en Entrenamiento de Inteligencia Artificial (Freelance)</h3>
-                            <p class="timeline-date">Freelance / autónomo · Outlier / TELUS · Octubre 2024 - Febrero
-                                2025</p>
-                            <p>Trabajo con Prompt Engineering, LLM, NLP, evaluación de respuestas, QA, detección de
-                                errores,
-                                sesgos y alucinaciones, datasets, SFT / RLHF e IA generativa.</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h3>Operations &amp; Team Manager - Hospitality</h3>
-                            <p class="timeline-date">2014 - 2024</p>
-                            <p>Gestión de equipos, organización de operaciones, planificación, coordinación y resolución
-                                de
-                                incidencias en entornos profesionales de alta exigencia.</p>
-                        </div>
+                    <div class="skill-group">
+                        <h3>Herramientas</h3>
+                        <ul class="skill-list">
+                            <li class="skill-card"><img src="img/logos/docker.svg" alt="" width="32" height="32"
+                                    loading="lazy">Docker</li>
+                            <li class="skill-card"><img src="img/logos/github.png" alt="" width="32" height="32"
+                                    loading="lazy">Git / GitHub</li>
+                        </ul>
                     </div>
-                </section>
-            </div>
+                    <div class="skill-group">
+                        <h3>Gestión</h3>
+                        <ul class="skill-list">
+                            <li class="skill-card"><img src="img/logos/equipo.svg" alt="" width="32" height="32"
+                                    loading="lazy">Liderazgo de equipos</li>
+                            <li class="skill-card"><img src="img/logos/negocio.svg" alt="" width="32" height="32"
+                                    loading="lazy">Gestión de negocio</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
 
-            <div class="line-white">
-                <section id="projects">
-                    <h2>Proyectos</h2>
+            <section id="experience" class="section">
+                <h2>Experiencia</h2>
+                <ol class="timeline">
+                    <li class="timeline-item">
+                        <p class="timeline-date">Nov 2025 – Dic 2025 · Málaga</p>
+                        <h3>Desarrollador de software en prácticas (frontend y automatización)</h3>
+                        <p class="timeline-place">Aliquindoi</p>
+                        <ul class="timeline-points">
+                            <li>Desarrollé vistas en Angular y TypeScript conectadas a APIs REST.</li>
+                            <li>Automaticé procesos con n8n y trabajé con datos en SQL.</li>
+                            <li>Usé Git a diario y participé en debugging, pruebas y documentación técnica.</li>
+                        </ul>
+                    </li>
+                    <li class="timeline-item">
+                        <p class="timeline-date">Oct 2024 – Feb 2025 · Remoto</p>
+                        <h3>Especialista en entrenamiento de IA (freelance)</h3>
+                        <p class="timeline-place">Outlier / TELUS</p>
+                        <ul class="timeline-points">
+                            <li>Evalué respuestas de modelos de lenguaje y detecté errores, sesgos y alucinaciones.
+                            </li>
+                            <li>Redacté prompts y ejemplos para datasets de entrenamiento (SFT y RLHF).</li>
+                            <li>Revisé la calidad de las tareas siguiendo guías de evaluación.</li>
+                        </ul>
+                    </li>
+                    <li class="timeline-item">
+                        <p class="timeline-date">2014 – 2024</p>
+                        <h3>Operations &amp; Team Manager</h3>
+                        <p class="timeline-place">Hostelería</p>
+                        <ul class="timeline-points">
+                            <li>Dirigí equipos y organicé las operaciones del día a día.</li>
+                            <li>Me encargué de la planificación, la coordinación y la resolución de incidencias.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
 
-                    <!-- Contenedor de proyectos -->
-                    <div class="projects-grid">
+            <section id="projects" class="section">
+                <h2>Proyectos</h2>
 
-                        <!-- Proyecto 1: My Portfolio Backend -->
-                        <article class="project-card">
-                            <img src="img/projects/swagger-portfolio.png" alt="My Portfolio Backend">
+                <div class="projects-grid">
+
+                    <!-- Proyecto 1: My Portfolio Backend -->
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="img/projects/swagger-portfolio.png"
+                                alt="Documentación Swagger de la API My Portfolio Backend" loading="lazy">
+                        </div>
+                        <div class="project-body">
                             <h3>My Portfolio Backend</h3>
-                            <p>API REST desarrollada con Java 21 y Spring Boot 4 como proyecto técnico para aplicar y
-                                demostrar desarrollo Backend. Incluye persistencia con PostgreSQL, seguridad con Spring
-                                Security, renderizado con Thymeleaf e integración con IA mediante Groq.</p>
-                            <p class="tech-stack">Java 21 · Spring Boot 4 · REST API · PostgreSQL · Spring Security ·
-                                Thymeleaf · Groq</p>
+                            <p>API REST con Java 21 y Spring Boot 4 que hice como proyecto técnico para aplicar y
+                                demostrar desarrollo backend.</p>
+                            <p class="project-role"><strong>Incluye:</strong> persistencia con PostgreSQL, seguridad
+                                con Spring Security, vistas con Thymeleaf e integración con IA mediante Groq.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Java 21</li>
+                                <li>Spring Boot 4</li>
+                                <li>PostgreSQL</li>
+                                <li>Spring Security</li>
+                                <li>Thymeleaf</li>
+                                <li>Groq</li>
+                            </ul>
                             <div class="project-links">
-                                <a href="https://api.jortiz.dev" target="_blank" rel="noopener noreferrer">Ver demo</a>
-                                <a href="https://api.jortiz.dev/swagger-ui/index.html" target="_blank"
-                                    rel="noopener noreferrer">Ver Swagger</a>
-                                <a href="https://github.com/zitor83/my-portfolio-backend" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a>
+                                <a class="link-primary" href="https://api.jortiz.dev" target="_blank"
+                                    rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"
+                                        aria-hidden="true"></i> Demo</a>
+                                <a class="link-secondary" href="https://api.jortiz.dev/swagger-ui/index.html"
+                                    target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"
+                                        aria-hidden="true"></i> Swagger</a>
+                                <a class="link-secondary" href="https://github.com/zitor83/my-portfolio-backend"
+                                    target="_blank" rel="noopener noreferrer"><i class="fab fa-github"
+                                        aria-hidden="true"></i> Código</a>
                             </div>
-                        </article>
+                        </div>
+                    </article>
 
-                        <!-- Proyecto 2: GoGoMap -->
-                        <article class="project-card">
-                            <img src="img/projects/gogomap.png" alt="GoGoMap - Mapa interactivo de los ODS en Málaga">
+                    <!-- Proyecto 2: GoGoMap -->
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="img/projects/gogomap.png" alt="GoGoMap, mapa interactivo de los ODS en Málaga"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
                             <h3>GoGoMap</h3>
-                            <p>Aplicación web colaborativa para localizar puntos relacionados con los 17 ODS en Málaga.
-                                Mi principal responsabilidad fue el desarrollo del Backend: API REST, autenticación y
-                                autorización con JWT, persistencia y lógica de negocio. También participé en el frontend
-                                y en el despliegue de la aplicación en la nube.</p>
-                            <p class="tech-stack">Java 21 · Spring Boot 3.5 · Spring Security · JWT · MySQL · React ·
-                                TypeScript · Leaflet · Docker · Render · Aiven</p>
+                            <p>Aplicación web colaborativa para localizar puntos relacionados con los 17 ODS en
+                                Málaga. Proyecto en equipo.</p>
+                            <p class="project-role"><strong>Mi parte:</strong> el backend (API REST, autenticación y
+                                autorización con JWT, persistencia y lógica de negocio). También participé en el
+                                frontend y en el despliegue en la nube.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Java 21</li>
+                                <li>Spring Boot 3.5</li>
+                                <li>Spring Security</li>
+                                <li>JWT</li>
+                                <li>MySQL</li>
+                                <li>React</li>
+                                <li>TypeScript</li>
+                                <li>Leaflet</li>
+                                <li>Docker</li>
+                            </ul>
                             <div class="project-links">
-                                <a href="https://gogomap-frontend.onrender.com" target="_blank"
-                                    rel="noopener noreferrer">Ver demo</a>
-                                <a href="https://gogomap-backend.onrender.com/swagger-ui/index.html" target="_blank"
-                                    rel="noopener noreferrer">Ver Swagger</a>
-                                <a href="https://github.com/zitor83/ecomap-emergent" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a>
+                                <a class="link-primary" href="https://gogomap-frontend.onrender.com" target="_blank"
+                                    rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"
+                                        aria-hidden="true"></i> Demo</a>
+                                <a class="link-secondary"
+                                    href="https://gogomap-backend.onrender.com/swagger-ui/index.html" target="_blank"
+                                    rel="noopener noreferrer"><i class="fa-solid fa-code" aria-hidden="true"></i>
+                                    Swagger</a>
+                                <a class="link-secondary" href="https://github.com/zitor83/ecomap-emergent"
+                                    target="_blank" rel="noopener noreferrer"><i class="fab fa-github"
+                                        aria-hidden="true"></i> Código</a>
                             </div>
-                        </article>
+                        </div>
+                    </article>
 
-                        <!-- Proyecto 3: Event Management -->
-                        
-                        <article class="project-card">
-                            <img src="img/projects/api-eventos.png" alt="Event Management - Plataforma Full-Stack">
+                    <!-- Proyecto 3: Event Management -->
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="img/projects/api-eventos.png" alt="Event Management, plataforma de gestión de eventos"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
                             <h3>Event Management</h3>
-                            <p>Plataforma full-stack para la gestión de eventos, con especial foco en el desarrollo
-                                Backend. API REST desarrollada con Java 21 y Spring Boot 3.5, con autenticación JWT,
-                                autorización basada en roles (RBAC), persistencia con JPA y optimización de consultas
-                                para evitar problemas N+1. Frontend desarrollado con Angular 20.</p>
-                            <p class="tech-stack">Java 21 · Spring Boot 3.5 · Angular 20 · PostgreSQL · Spring Security
-                                · JWT · Docker · Render · Vercel</p>
+                            <p>Plataforma full-stack para gestionar eventos, con el frontend en Angular 20 y el foco
+                                puesto en el backend.</p>
+                            <p class="project-role"><strong>Backend:</strong> API REST con Java 21 y Spring Boot 3.5,
+                                autenticación JWT, roles (RBAC), persistencia con JPA y consultas optimizadas para
+                                evitar el problema N+1.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Java 21</li>
+                                <li>Spring Boot 3.5</li>
+                                <li>Angular 20</li>
+                                <li>PostgreSQL</li>
+                                <li>Spring Security</li>
+                                <li>JWT</li>
+                                <li>Docker</li>
+                            </ul>
                             <div class="project-links">
-                                <a href="https://event-management-frontend-seven-pink.vercel.app/" target="_blank"
-                                    rel="noopener noreferrer">Ver demo</a>
-                                <a href="https://api-gestion-eventos-prod-b1b0.onrender.com/swagger-ui/index.html"
-                                    target="_blank" rel="noopener noreferrer">Ver Swagger</a>
-                                <a href="https://github.com/zitor83/event-management-api" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a>
+                                <a class="link-primary" href="https://event-management-frontend-seven-pink.vercel.app/"
+                                    target="_blank" rel="noopener noreferrer"><i
+                                        class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                                <a class="link-secondary"
+                                    href="https://api-gestion-eventos-prod-b1b0.onrender.com/swagger-ui/index.html"
+                                    target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"
+                                        aria-hidden="true"></i> Swagger</a>
+                                <a class="link-secondary" href="https://github.com/zitor83/event-management-api"
+                                    target="_blank" rel="noopener noreferrer"><i class="fab fa-github"
+                                        aria-hidden="true"></i> Código</a>
                             </div>
-                        </article>
+                        </div>
+                    </article>
+                </div>
+                <p class="projects-note">Las demos están alojadas en planes gratuitos: la primera carga puede tardar
+                    unos segundos.</p>
+            </section>
+
+            <section id="contact" class="section">
+                <h2>Contacto</h2>
+                <p class="section-intro">¿Tienes una oferta o quieres comentar algún proyecto? Escríbeme por aquí o
+                    por <a href="https://www.linkedin.com/in/jose-antonio-ortiz-sanchez/" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a>.</p>
+                <form class="contact-form" action="https://formspree.io/f/xbdkplno" method="POST">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="nombre">Nombre</label>
+                            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" autocomplete="email" required>
+                        </div>
                     </div>
-                </section>
-            </div>
+                    <div class="form-field">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="6" required></textarea>
+                    </div>
+                    <button type="submit">Enviar mensaje</button>
+                </form>
+            </section>
 
-            <div class="line-white">
-                <section id="contact">
-                    <h2>Contacto</h2>
-                    <form class="contact-form" action="https://formspree.io/f/xbdkplno" method="POST">
-                        <label for="nombre"
-                            style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Nombre</label>
-                        <input id="nombre" name="nombre" type="text" placeholder="Nombre" autocomplete="name"
-                            required="">
-                        <label for="email"
-                            style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Email</label>
-                        <input id="email" name="email" type="email" placeholder="Email" autocomplete="email"
-                            required="">
-                        <label for="mensaje"
-                            style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Mensaje</label>
-                        <textarea id="mensaje" name="mensaje" placeholder="Mensaje" rows="6" required=""></textarea>
-                        <button type="submit">Enviar</button>
-                    </form>
-                </section>
-            </div>
-            <div>
-
-            </div>
         </div>
     </main>
 
-    <div>
-        <footer>
+    <footer class="site-footer">
+        <div class="container footer-inner">
             <p>© 2026 José Antonio Ortiz Sánchez</p>
-
-        </footer>
-    </div>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/jose-antonio-ortiz-sanchez/" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/zitor83" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="#top">Volver arriba</a></li>
+            </ul>
+        </div>
+    </footer>
 
 </body>
 
