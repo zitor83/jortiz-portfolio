@@ -26,10 +26,44 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Formulario de contacto: envío sin salir de la página
+    var form = document.querySelector('.contact-form');
+    var status = form && form.querySelector('.form-status');
+
+    if (form && status && window.fetch) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var button = form.querySelector('button[type="submit"]');
+            button.disabled = true;
+            status.hidden = false;
+            status.className = 'form-status';
+            status.textContent = 'Enviando…';
+
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { Accept: 'application/json' }
+            }).then(function (response) {
+                if (!response.ok) throw new Error(response.status);
+                form.reset();
+                status.classList.add('is-ok');
+                status.textContent = 'Gracias, he recibido tu mensaje. Te responderé lo antes posible.';
+            }).catch(function () {
+                status.classList.add('is-error');
+                status.innerHTML = 'No se ha podido enviar. Escríbeme a ' +
+                    '<a href="mailto:ortizsanchezjoseantonio@gmail.com">ortizsanchezjoseantonio@gmail.com</a>.';
+            }).finally(function () {
+                button.disabled = false;
+            });
+        });
+    }
+
     if (!('IntersectionObserver' in window)) return;
 
-    // Aparición suave de bloques al hacer scroll
-    var revealElements = document.querySelectorAll('.timeline-item, .skill-group, .project-card');
+    // Aparición suave de bloques. Se activa antes de que entren en pantalla
+    // (margen inferior positivo) para que nunca se vea un hueco en blanco.
+    // Los proyectos no se animan: son lo primero que busca quien visita.
+    var revealElements = document.querySelectorAll('.timeline-item, .skill-group, .cert-card');
 
     var revealObserver = new IntersectionObserver(function (entries, observer) {
         entries.forEach(function (entry) {
@@ -37,13 +71,10 @@ document.addEventListener('DOMContentLoaded', function () {
             entry.target.classList.add('visible');
             observer.unobserve(entry.target);
         });
-    }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
+    }, { rootMargin: '0px 0px 25% 0px', threshold: 0 });
 
-    revealElements.forEach(function (element, index) {
+    revealElements.forEach(function (element) {
         element.classList.add('reveal');
-        if (element.classList.contains('skill-group') || element.classList.contains('project-card')) {
-            element.style.setProperty('--reveal-delay', (index % 3) * 80 + 'ms');
-        }
         revealObserver.observe(element);
     });
 

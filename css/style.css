@@ -154,11 +154,31 @@ textarea:focus-visible {
 .hero-location {
     font-size: 1.5rem;
     color: var(--text-secondary);
-    margin-bottom: var(--space-m);
+    margin-bottom: var(--space-xs);
 }
 
 .hero-location i {
     margin-right: 0.4rem;
+}
+
+.hero-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.45rem;
+    color: var(--text-primary);
+    background: var(--overlay-light);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 0.4rem 1.2rem;
+    margin-bottom: var(--space-m);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
 }
 
 .hero-actions {
@@ -181,6 +201,7 @@ textarea:focus-visible {
     overflow: hidden;
     border: 4px solid var(--text-primary);
     box-shadow: 0 0 0 6px var(--overlay-light-strong);
+    animation-delay: 120ms;
 }
 
 .profile-picture {
@@ -205,10 +226,6 @@ textarea:focus-visible {
 .hero-text,
 .profile-image-container {
     animation: hero-enter 0.5s ease-out both;
-}
-
-.profile-image-container {
-    animation-delay: 120ms;
 }
 
 /* =========================================
@@ -641,6 +658,63 @@ textarea:focus-visible {
     padding: 1.3rem 2.8rem;
 }
 
+.contact-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.contact-direct {
+    text-align: center;
+    margin: 0 0 var(--space-l);
+}
+
+.contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border-soft-strong);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.6rem;
+    overflow-wrap: anywhere;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-email i {
+    color: var(--color-accent);
+}
+
+.contact-email:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.form-status {
+    display: block;
+    font-size: 1.5rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+}
+
+.form-status[hidden] {
+    display: none;
+}
+
+.form-status.is-ok {
+    border-color: #4ade80;
+}
+
+.form-status.is-error {
+    border-color: #f87171;
+}
+
 /* =========================================
    Footer
    ========================================= */
@@ -698,7 +772,10 @@ textarea:focus-visible {
         height: 18rem;
     }
 
-    .hero-actions {
+    .hero-actions,
+    .hero-text {
+        display: flex;
+        flex-direction: column;
         align-items: center;
     }
 
@@ -723,7 +800,8 @@ textarea:focus-visible {
         align-items: stretch;
         gap: 0.2rem;
         padding: var(--space-xs) var(--space-m) var(--space-m);
-        background: var(--overlay-surface-strong);
+        background: var(--bg-secondary);
+        border-top: 1px solid var(--border-soft);
         border-bottom: 1px solid var(--border-soft);
         box-shadow: 0 10px 20px var(--shadow-soft);
     }
