@@ -238,8 +238,20 @@
                                 <li>Thymeleaf</li>
                                 <li>Groq</li>
                                 <li>Docker</li>
-                                <li>GitHub Actions</li>
+                                <li>Render</li>
                             </ul>
+                            <details class="arch">
+                                <summary><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Cómo está hecho<i class="fa-solid fa-chevron-down arch-arrow" aria-hidden="true"></i></summary>
+                                <ol class="arch-flow" aria-label="Arquitectura de My Portfolio Backend">
+                                <li class="arch-node"><span class="arch-layer">Clientes</span><strong>Navegador y clientes de la API</strong><ul class="arch-parts"><li>Vistas Thymeleaf renderizadas en servidor</li><li>Swagger UI y este portfolio (GET públicos)</li></ul></li>
+                                <li class="arch-link" aria-hidden="false"><span>HTTP · HTML / JSON</span></li>
+                                <li class="arch-node is-core"><span class="arch-layer">Aplicación</span><strong>Spring Boot 4 · Java 21</strong><ul class="arch-parts"><li>Controladores web y API REST</li><li>Spring Security: login de administración, CORS</li><li>Servicios y Spring Data JDBC</li></ul><span class="arch-host"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Render · Docker</span></li>
+                                <li class="arch-side"><i class="fa-solid fa-robot" aria-hidden="true"></i><div><strong>Groq API</strong><span>Modera los mensajes del libro de visitas con un LLM antes de guardarlos</span></div></li>
+                                <li class="arch-link" aria-hidden="false"><span>JDBC</span></li>
+                                <li class="arch-node"><span class="arch-layer">Datos</span><strong>PostgreSQL</strong></li>
+                                </ol>
+                                <p class="arch-note">Render despliega automáticamente cada commit en <code>main</code> a partir del Dockerfile.</p>
+                            </details>
                             <div class="project-links">
                                 <a class="link-primary" href="https://api.jortiz.dev" target="_blank"
                                     rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"
@@ -278,7 +290,19 @@
                                 <li>TypeScript</li>
                                 <li>Leaflet</li>
                                 <li>Docker</li>
+                                <li>GitHub Actions</li>
                             </ul>
+                            <details class="arch">
+                                <summary><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Cómo está hecho<i class="fa-solid fa-chevron-down arch-arrow" aria-hidden="true"></i></summary>
+                                <ol class="arch-flow" aria-label="Arquitectura de GoGoMap">
+                                <li class="arch-node"><span class="arch-layer">Cliente</span><strong>React + TypeScript (Vite)</strong><ul class="arch-parts"><li>Mapa interactivo con Leaflet</li></ul><span class="arch-host"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Render</span></li>
+                                <li class="arch-link" aria-hidden="false"><span>HTTPS · JSON · JWT (Bearer)</span></li>
+                                <li class="arch-node is-core"><span class="arch-layer">API REST</span><strong>Spring Boot 3.5 · Java 21</strong><ul class="arch-parts"><li>Spring Security + OAuth2 Resource Server (valida JWT)</li><li>DTOs con MapStruct</li><li>Spring Data JPA</li></ul><span class="arch-host"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Render · Docker</span></li>
+                                <li class="arch-link" aria-hidden="false"><span>JPA / Hibernate</span></li>
+                                <li class="arch-node"><span class="arch-layer">Datos</span><strong>MySQL</strong><span class="arch-host"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Aiven</span></li>
+                                </ol>
+                                <p class="arch-note">CI con GitHub Actions en cada push y pull request: tests de Maven, build del frontend e imagen Docker del backend.</p>
+                            </details>
                             <div class="project-links">
                                 <a class="link-primary" href="https://gogomap-frontend.onrender.com" target="_blank"
                                     rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"
@@ -320,6 +344,17 @@
                                 <li>Mockito</li>
                                 <li>Docker</li>
                             </ul>
+                            <details class="arch">
+                                <summary><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Cómo está hecho<i class="fa-solid fa-chevron-down arch-arrow" aria-hidden="true"></i></summary>
+                                <ol class="arch-flow" aria-label="Arquitectura de Event Management">
+                                <li class="arch-node"><span class="arch-layer">Cliente</span><strong>Angular 20 · TypeScript</strong><ul class="arch-parts"><li>SPA con login y gestión de eventos</li></ul><span class="arch-host"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Vercel</span></li>
+                                <li class="arch-link" aria-hidden="false"><span>HTTPS · JSON · JWT</span></li>
+                                <li class="arch-node is-core"><span class="arch-layer">API REST</span><strong>Spring Boot 3.5 · Java 21</strong><ul class="arch-parts"><li>Spring Security + JWT con roles (RBAC)</li><li>DTOs con MapStruct</li><li>Spring Data JPA: JOIN FETCH y @EntityGraph contra N+1</li></ul><span class="arch-host"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Render · Docker</span></li>
+                                <li class="arch-link" aria-hidden="false"><span>JPA / Hibernate</span></li>
+                                <li class="arch-node"><span class="arch-layer">Datos</span><strong>PostgreSQL</strong></li>
+                                </ol>
+                                <p class="arch-note">Tests con JUnit 5, Mockito y MockMvc; base de datos H2 en memoria para las pruebas.</p>
+                            </details>
                             <div class="project-links">
                                 <a class="link-primary" href="https://event-management-frontend-seven-pink.vercel.app/"
                                     target="_blank" rel="noopener noreferrer"><i

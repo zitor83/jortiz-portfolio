@@ -960,6 +960,192 @@ textarea:focus-visible {
     padding: 0.3rem 1rem;
 }
 
+/* =========================================
+   Arquitectura de cada proyecto ("Cómo está hecho")
+   ========================================= */
+.arch {
+    margin: 0 0 var(--space-m);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+}
+
+.arch summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 1.4rem;
+    color: var(--text-body);
+    cursor: pointer;
+    user-select: none;
+}
+
+.arch summary::-webkit-details-marker {
+    display: none;
+}
+
+.arch summary > i:first-child {
+    color: var(--color-accent);
+}
+
+.arch summary:hover {
+    color: var(--text-primary);
+}
+
+.arch-arrow {
+    margin-left: auto;
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+}
+
+.arch[open] .arch-arrow {
+    transform: rotate(180deg);
+}
+
+.arch[open] summary {
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.arch-flow {
+    list-style: none;
+    margin: 0;
+    padding: 1.4rem 1.2rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.arch-node {
+    background: var(--surface);
+    border: 1px solid var(--border-soft-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1.1rem;
+    font-size: 1.35rem;
+    line-height: 1.45;
+}
+
+.arch-node.is-core {
+    border-color: rgba(201, 196, 24, 0.55);
+}
+
+.arch-layer {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.arch-node strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 1.45rem;
+}
+
+.arch-parts {
+    margin: 0.4rem 0 0;
+    padding-left: 1.6rem;
+    color: var(--text-body);
+}
+
+.arch-parts li::marker {
+    color: var(--color-accent);
+}
+
+.arch-host {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    background: var(--bg-tertiary);
+    border-radius: 999px;
+    padding: 0.1rem 0.9rem;
+}
+
+/* Flecha entre capas con el protocolo */
+.arch-link {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 0.4rem 0;
+}
+
+.arch-link::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 2px dashed var(--border-soft-strong);
+}
+
+.arch-link::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: calc(50% - 5px);
+    border: 5px solid transparent;
+    border-top-color: var(--border-soft-strong);
+    border-bottom: 0;
+}
+
+.arch-link span {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    padding: 0.4rem 0.8rem;
+}
+
+/* Servicio externo, colgado de la capa central */
+.arch-side {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin: 0.6rem 0 0 2rem;
+    padding: 0.8rem 1rem;
+    border: 1px dashed var(--border-soft-strong);
+    border-radius: var(--radius-sm);
+    font-size: 1.3rem;
+    line-height: 1.45;
+}
+
+.arch-side i {
+    color: var(--color-accent);
+    margin-top: 0.3rem;
+}
+
+.arch-side strong {
+    display: block;
+    color: var(--text-primary);
+}
+
+.arch-side span {
+    color: var(--text-body);
+}
+
+.arch-note {
+    margin: 0;
+    padding: 1rem 1.2rem 1.2rem;
+    font-size: 1.3rem !important;
+    color: var(--text-secondary);
+}
+
+.arch-note code {
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    color: var(--text-body);
+}
+
 .project-links {
     display: flex;
     flex-wrap: wrap;
