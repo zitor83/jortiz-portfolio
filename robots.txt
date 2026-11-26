@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jortiz.dev/sitemap.xml
+Sitemap: https://www.jortiz.dev/sitemap.xml
