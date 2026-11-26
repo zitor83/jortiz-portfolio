@@ -102,3 +102,30 @@ document.addEventListener('DOMContentLoaded', function () {
         sectionObserver.observe(section);
     });
 });
+
+// Menú "Descargar CV": se cierra al pulsar fuera, con Escape o al elegir idioma
+(function () {
+    var menu = document.querySelector('.cv-menu');
+    if (!menu) return;
+
+    function close() {
+        menu.removeAttribute('open');
+    }
+
+    document.addEventListener('click', function (event) {
+        if (menu.open && !menu.contains(event.target)) close();
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menu.open) {
+            close();
+            menu.querySelector('summary').focus();
+        }
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            setTimeout(close, 100);
+        });
+    });
+})();

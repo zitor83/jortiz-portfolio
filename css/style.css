@@ -115,7 +115,6 @@ textarea:focus-visible {
         linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
     border-bottom: 1px solid var(--border-soft);
     position: relative;
-    overflow: hidden;
 }
 
 /* Fondo de estrellas (canvas) detrás del contenido del hero */
@@ -195,17 +194,114 @@ textarea:focus-visible {
     background: #4ade80;
 }
 
+/* Acciones del hero: una principal, el CV y los perfiles como iconos */
 .hero-actions {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-m);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
 }
 
-.action-group {
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    font-size: 1.9rem;
+    color: var(--text-primary);
+    background-color: var(--overlay-light);
+    border: 1px solid var(--border-soft-strong);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-icon:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+/* Menú "Descargar CV" (elemento <details> nativo) */
+.hero-actions .btn-primary {
+    height: 4.8rem;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.cv-menu {
+    position: relative;
+}
+
+/* <details> no hereda box-sizing en su summary: se fija aquí */
+.cv-menu summary,
+.cv-menu-list {
+    box-sizing: border-box;
+}
+
+.cv-menu summary {
+    list-style: none;
+    height: 4.8rem;
+    user-select: none;
+}
+
+.cv-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.cv-menu-arrow {
+    font-size: 1.1rem;
+    margin-left: 0.2rem;
+    transition: transform 0.2s ease;
+}
+
+.cv-menu[open] .cv-menu-arrow {
+    transform: rotate(180deg);
+}
+
+.cv-menu[open] summary {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.cv-menu-list {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: 0;
+    z-index: 5;
+    min-width: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0.6rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-soft-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 12px 28px var(--shadow-soft);
+}
+
+.cv-menu-list a {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-s);
+    justify-content: space-between;
+    gap: 2rem;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.cv-menu-list a span {
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.cv-menu-list a:hover,
+.cv-menu-list a:focus-visible {
+    background: var(--bg-tertiary);
+    color: var(--color-accent);
 }
 
 .profile-image-container {
@@ -1039,15 +1135,19 @@ textarea:focus-visible {
         height: 18rem;
     }
 
-    .hero-actions,
     .hero-text {
         display: flex;
         flex-direction: column;
         align-items: center;
     }
 
-    .action-group {
+    .hero-actions {
         justify-content: center;
+    }
+
+    .cv-menu-list {
+        left: 50%;
+        transform: translateX(-50%);
     }
 }
 
@@ -1101,11 +1201,22 @@ textarea:focus-visible {
         font-size: 1.8rem;
     }
 
-    .action-group {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+    /* Móvil: "Ver proyectos" a lo ancho; debajo, CV + iconos en una fila */
+    .hero-actions {
         width: 100%;
         max-width: 34rem;
+    }
+
+    .hero-actions .btn-primary {
+        flex-basis: 100%;
+    }
+
+    .cv-menu {
+        flex: 1;
+    }
+
+    .cv-menu summary {
+        width: 100%;
     }
 
     .section {
