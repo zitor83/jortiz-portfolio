@@ -453,7 +453,7 @@ textarea:focus-visible {
    ========================================= */
 .skill-groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
     gap: var(--space-m);
 }
 
@@ -494,11 +494,24 @@ textarea:focus-visible {
     background: var(--bg-tertiary);
 }
 
-.skill-card img {
+.skill-card img,
+.skill-icon {
     width: 3.2rem;
     height: 3.2rem;
     object-fit: contain;
     flex-shrink: 0;
+}
+
+.skill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    color: var(--color-accent);
+}
+
+.skill-icon.is-spring {
+    color: #6db33f;
 }
 
 /* =========================================
