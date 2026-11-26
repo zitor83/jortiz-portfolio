@@ -99,6 +99,7 @@
     <link rel="stylesheet" href="css/style.css">
 
     <script src="js/main.js" defer></script>
+    <script src="js/terminal.js" defer></script>
 </head>
 
 <body id="top">
@@ -169,13 +170,39 @@
 
             <section id="about" class="section">
                 <h2>Sobre mí</h2>
-                <div class="about-text">
-                    <p>Pasé diez años organizando equipos y operaciones en hostelería. En 2025 di el salto al
-                        desarrollo de software y me centré en el backend con Java y Spring Boot: diseñar APIs,
-                        modelar datos y dejar el código fácil de mantener para quien venga detrás.</p>
-                    <p>De la Diplomatura en Empresariales y de esos años gestionando equipos me quedo con algo que
-                        aplico al programar: entender primero qué necesita el negocio y después decidir cómo
-                        construirlo.</p>
+                <div class="about-layout">
+                    <div class="about-text">
+                        <p>Pasé diez años organizando equipos y operaciones en hostelería. En 2025 di el salto al
+                            desarrollo de software y me centré en el backend con Java y Spring Boot: diseñar APIs,
+                            modelar datos y dejar el código fácil de mantener para quien venga detrás.</p>
+                        <p>De la Diplomatura en Empresariales y de esos años gestionando equipos me quedo con algo
+                            que aplico al programar: entender primero qué necesita el negocio y después decidir cómo
+                            construirlo.</p>
+                    </div>
+
+                    <!-- Terminal: petición a la API de mi portfolio backend (Spring Boot) -->
+                    <figure class="terminal" data-api-terminal
+                        data-endpoint="https://api.jortiz.dev/api/personal-info/1">
+                        <div class="terminal-bar">
+                            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="terminal-title">api.jortiz.dev</span>
+                            <button class="terminal-run" type="button" aria-label="Volver a ejecutar la petición">
+                                <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="terminal-body">
+                            <p class="terminal-line"><span class="terminal-prompt">$</span> <span
+                                    class="terminal-cmd">curl -s https://api.jortiz.dev/api/personal-info/1 | jq '{firstName, lastName, title, githubUrl}'</span></p>
+                            <p class="terminal-status" aria-live="polite"></p>
+                            <pre class="terminal-output"><code></code></pre>
+                        </div>
+                        <figcaption class="terminal-caption">
+                            Respuesta de la API REST de mi
+                            <a href="#projects">portfolio backend</a> (Java 21 · Spring Boot 4).
+                            <a href="https://api.jortiz.dev/swagger-ui/index.html" target="_blank"
+                                rel="noopener noreferrer">Ver en Swagger</a>
+                        </figcaption>
+                    </figure>
                 </div>
             </section>
 

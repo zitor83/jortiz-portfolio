@@ -325,6 +325,199 @@ textarea:focus-visible {
 }
 
 /* =========================================
+   Terminal de la API (Sobre mí)
+   ========================================= */
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--space-l);
+    align-items: center;
+}
+
+.about-layout .about-text {
+    margin: 0;
+    max-width: none;
+}
+
+.terminal {
+    margin: 0;
+    min-width: 0;
+    background: #0b1220;
+    border: 1px solid var(--border-soft-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 16px 40px var(--shadow-soft);
+}
+
+.terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding: 0.8rem 1.2rem;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.terminal-dots {
+    display: inline-flex;
+    gap: 0.6rem;
+}
+
+.terminal-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #475569;
+}
+
+.terminal-title {
+    flex-grow: 1;
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.terminal-run {
+    border: 1px solid transparent;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 1.4rem;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.terminal-run:hover:not(:disabled) {
+    color: var(--color-accent);
+    border-color: var(--border-soft-strong);
+}
+
+.terminal-run:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.terminal-body {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    line-height: 1.7;
+    padding: 1.6rem 1.8rem 1.8rem;
+    min-height: 26rem;
+}
+
+.terminal-line {
+    color: var(--text-primary);
+    margin: 0 0 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.terminal-prompt {
+    color: var(--color-accent);
+    user-select: none;
+}
+
+.terminal-cmd.is-typing::after {
+    content: "▋";
+    color: var(--color-accent);
+    margin-left: 1px;
+}
+
+.terminal-status {
+    font-size: 1.25rem;
+    margin: 0 0 0.8rem;
+    min-height: 1.7em;
+    color: var(--text-secondary);
+}
+
+.terminal-status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 0.8rem;
+    vertical-align: middle;
+    background: currentColor;
+}
+
+.terminal-status:empty::before {
+    display: none;
+}
+
+.terminal-status.is-loading {
+    color: var(--text-secondary);
+}
+
+.terminal-status.is-live {
+    color: #4ade80;
+}
+
+.terminal-status.is-cached {
+    color: #fbbf24;
+}
+
+.terminal-output {
+    margin: 0;
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text-body);
+}
+
+.tok-key {
+    color: #93c5fd;
+}
+
+.tok-string {
+    color: #fde68a;
+}
+
+.tok-number {
+    color: #f9a8d4;
+}
+
+.tok-punct {
+    color: var(--text-secondary);
+}
+
+.terminal-caption {
+    font-size: 1.35rem;
+    color: var(--text-secondary);
+    padding: 1rem 1.8rem;
+    border-top: 1px solid var(--border-soft);
+    background: var(--bg-secondary);
+}
+
+.terminal-caption a {
+    color: var(--text-body);
+}
+
+.terminal-caption a:hover {
+    color: var(--color-accent);
+}
+
+@media (max-width: 900px) {
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .terminal-body {
+        font-size: 1.2rem;
+        padding: 1.2rem 1.4rem 1.4rem;
+        min-height: 0;
+    }
+
+    .terminal-caption {
+        padding: 1rem 1.4rem;
+    }
+}
+
+/* =========================================
    Línea temporal (formación y experiencia)
    ========================================= */
 .timeline {
