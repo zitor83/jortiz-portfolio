@@ -964,7 +964,8 @@ textarea:focus-visible {
    Arquitectura de cada proyecto ("Cómo está hecho")
    ========================================= */
 .arch {
-    margin: 0 0 var(--space-m);
+    /* Pegado a los botones: los tres desplegables quedan alineados */
+    margin: auto 0 var(--space-s);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-sm);
     background: var(--bg-primary);
@@ -1146,11 +1147,20 @@ textarea:focus-visible {
     color: var(--text-body);
 }
 
+/* Al abrir un diagrama, las demás tarjetas no se estiran */
+.projects-grid:has(.arch[open]) {
+    align-items: start;
+}
+
 .project-links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs);
     margin-top: auto;
+}
+
+.arch + .project-links {
+    margin-top: 0;
 }
 
 .project-links a {
