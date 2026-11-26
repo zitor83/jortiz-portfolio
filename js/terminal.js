@@ -27,6 +27,7 @@
     var fullCommand = cmd.textContent;
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var running = false;
+    var EN = document.documentElement.lang === 'en';
 
     function pick(data) {
         var source = Array.isArray(data) ? data[0] : data;
@@ -91,7 +92,7 @@
         var timer = setTimeout(function () { if (controller) controller.abort(); }, TIMEOUT_MS);
         var start = performance.now();
 
-        setStatus('loading', 'Conectando con api.jortiz.dev…');
+        setStatus('loading', EN ? 'Connecting to api.jortiz.dev…' : 'Conectando con api.jortiz.dev…');
         output.textContent = '';
 
         return fetch(endpoint, {
@@ -102,10 +103,10 @@
             return response.json();
         }).then(function (data) {
             var ms = Math.round(performance.now() - start);
-            setStatus('live', 'HTTP 200 · ' + ms + ' ms · en directo');
+            setStatus('live', 'HTTP 200 · ' + ms + ' ms · ' + (EN ? 'live' : 'en directo'));
             renderJson(pick(data));
         }).catch(function () {
-            setStatus('cached', 'Respuesta guardada · sin conexión en directo');
+            setStatus('cached', EN ? 'Saved response · no live connection' : 'Respuesta guardada · sin conexión en directo');
             renderJson(SNAPSHOT);
         }).finally(function () {
             clearTimeout(timer);

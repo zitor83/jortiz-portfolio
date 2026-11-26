@@ -29,6 +29,20 @@ La página está construida con HTML y CSS, con un diseño moderno y adaptable p
 - `css/general.css` — variables (colores, espaciado, radios), tipografía base y utilidades
 - `css/style.css` — estilos de cada sección del portfolio
 - `js/main.js` — menú móvil, sección activa y animaciones al hacer scroll
+- `en/index.html` — versión en inglés, **generada** desde `index.html` (no editar a mano)
+- `tools/build-en.py` — genera la versión inglesa a partir de la española
+
+## Versión en inglés
+
+La página en inglés (`/en/`) se genera desde `index.html` con una tabla de traducciones:
+
+```bash
+python tools/build-en.py
+```
+
+Después de cambiar un texto en `index.html`, ejecuta el script. Si la frase en español
+ya no coincide con ninguna entrada de la tabla, el script se detiene y dice cuál es,
+para añadir o corregir su traducción en `tools/build-en.py`.
 - `img/` — imágenes, logos y recursos visuales
 - `docs/` — archivos PDF del CV
 

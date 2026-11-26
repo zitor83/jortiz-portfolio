@@ -86,7 +86,43 @@ textarea:focus-visible {
     border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
+/* Selector de idioma */
+.lang-switch {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 0.3rem;
+    border: 1px solid var(--border-soft-strong);
+    border-radius: var(--radius-sm);
+}
+
+.lang-switch a {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.lang-switch a:hover {
+    color: var(--text-primary);
+}
+
+.lang-switch a[aria-current="page"] {
+    color: var(--bg-primary);
+    background: var(--color-accent);
+}
+
+/* Marca a la izquierda; menú, idioma y botón móvil a la derecha */
+.nav-brand {
+    margin-right: auto;
+}
+
 .nav-toggle {
+    /* En móvil, el botón del menú queda en la esquina, tras el idioma */
+    order: 1;
     display: none;
     border: 1px solid var(--border-soft-strong);
     background: var(--overlay-light);

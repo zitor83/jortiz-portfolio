@@ -1,3 +1,6 @@
+// La versión inglesa está en /en/ con <html lang="en">
+var EN = document.documentElement.lang === 'en';
+
 document.addEventListener('DOMContentLoaded', function () {
     var nav = document.querySelector('nav[data-nav-public]');
     var toggleButton = nav && nav.querySelector('.nav-toggle');
@@ -37,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
             button.disabled = true;
             status.hidden = false;
             status.className = 'form-status';
-            status.textContent = 'Enviando…';
+            status.textContent = EN ? 'Sending…' : 'Enviando…';
 
             fetch(form.action, {
                 method: 'POST',
@@ -47,10 +50,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!response.ok) throw new Error(response.status);
                 form.reset();
                 status.classList.add('is-ok');
-                status.textContent = 'Gracias, he recibido tu mensaje. Te responderé lo antes posible.';
+                status.textContent = EN
+                    ? 'Thanks, I have received your message. I will get back to you as soon as possible.'
+                    : 'Gracias, he recibido tu mensaje. Te responderé lo antes posible.';
             }).catch(function () {
                 status.classList.add('is-error');
-                status.innerHTML = 'No se ha podido enviar. Escríbeme a ' +
+                status.innerHTML = (EN ? 'The message could not be sent. Email me at ' : 'No se ha podido enviar. Escríbeme a ') +
                     '<a href="mailto:ortizsanchezjoseantonio@gmail.com">ortizsanchezjoseantonio@gmail.com</a>.';
             }).finally(function () {
                 button.disabled = false;
