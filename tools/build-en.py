@@ -119,8 +119,8 @@ TRANSLATIONS = [
     ('Spring Data JPA: JOIN FETCH y @EntityGraph contra N+1', 'Spring Data JPA: JOIN FETCH and @EntityGraph against N+1'),
     ('Tests con JUnit 5, Mockito y MockMvc; base de datos H2 en memoria para las pruebas.',
      'Tests with JUnit 5, Mockito and MockMvc; in-memory H2 database for testing.'),
-    ('Las demos están alojadas en planes gratuitos: la primera carga puede tardar unos segundos.',
-     'The demos run on free hosting plans: the first load may take a few seconds.'),
+    ('Las demos están en planes gratuitos que se duermen sin uso. Al abrir esta página se despiertan solas y el indicador de cada proyecto avisa cuando están listas (puede tardar hasta dos minutos).',
+     'The demos run on free plans that sleep when idle. Opening this page wakes them up, and the indicator on each project shows when they are ready (it can take up to two minutes).'),
 
     # --- Experiencia ---
     ('Nov 2025 – Dic 2025 · Málaga', 'Nov 2025 – Dec 2025 · Málaga'),

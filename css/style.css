@@ -948,6 +948,53 @@ textarea:focus-visible {
     text-overflow: ellipsis;
 }
 
+/* Estado de la API de cada demo (js/wake.js) */
+.demo-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    white-space: nowrap;
+    color: var(--text-secondary);
+}
+
+.demo-status:empty {
+    display: none;
+}
+
+.demo-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.demo-status.is-waking {
+    color: #fbbf24;
+    cursor: help;
+}
+
+.demo-status.is-waking::before {
+    animation: demo-pulse 1s ease-in-out infinite;
+}
+
+.demo-status.is-online {
+    color: #4ade80;
+}
+
+.demo-status.is-slow {
+    color: #f87171;
+}
+
+@keyframes demo-pulse {
+    50% {
+        opacity: 0.25;
+    }
+}
+
 .project-image img {
     width: 100%;
     height: auto;

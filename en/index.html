@@ -104,6 +104,7 @@
     <script src="/js/main.js?v=20261126" defer></script>
     <script src="/js/terminal.js?v=20261126" defer></script>
     <script src="/js/stars.js?v=20261126" defer></script>
+    <script src="/js/wake.js?v=20261126" defer></script>
 </head>
 
 <body id="top">
@@ -220,7 +221,7 @@
                     <!-- Proyecto 1: My Portfolio Backend -->
                     <article class="project-card">
                         <div class="project-image">
-                            <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">api.jortiz.dev/swagger-ui</span></div>
+                            <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url" aria-hidden="true">api.jortiz.dev/swagger-ui</span><span class="demo-status" data-wake="https://api.jortiz.dev/" aria-live="polite"></span></div>
                             <img src="/img/projects/portfolio-swagger.webp" width="800" height="500"
                                 alt="Swagger documentation of the My Portfolio Backend REST API and its endpoints" loading="lazy">
                         </div>
@@ -267,7 +268,7 @@
                     <!-- Proyecto 2: GoGoMap -->
                     <article class="project-card">
                         <div class="project-image">
-                            <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">gogomap-frontend.onrender.com</span></div>
+                            <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url" aria-hidden="true">gogomap-frontend.onrender.com</span><span class="demo-status" data-wake="https://gogomap-backend.onrender.com/" aria-live="polite"></span></div>
                             <img src="/img/projects/gogomap-landing.webp" width="800" height="500"
                                 alt="GoGoMap landing page, an app to discover sustainable spots in Málaga" loading="lazy">
                         </div>
@@ -316,7 +317,7 @@
                     <!-- Proyecto 3: Event Management -->
                     <article class="project-card">
                         <div class="project-image">
-                            <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">event-management…vercel.app/events</span></div>
+                            <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url" aria-hidden="true">event-management…vercel.app/events</span><span class="demo-status" data-wake="https://api-gestion-eventos-prod-b1b0.onrender.com/" aria-live="polite"></span></div>
                             <img src="/img/projects/eventos-app.webp" width="800" height="500"
                                 alt="Event list in the Event Management app after signing in" loading="lazy">
                         </div>
@@ -362,7 +363,7 @@
                         </div>
                     </article>
                 </div>
-                <p class="projects-note">The demos run on free hosting plans: the first load may take a few seconds.</p>
+                <p class="projects-note">The demos run on free plans that sleep when idle. Opening this page wakes them up, and the indicator on each project shows when they are ready (it can take up to two minutes).</p>
             </section>
 
             <section id="experience" class="section">
