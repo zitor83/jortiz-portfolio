@@ -492,6 +492,11 @@ textarea:focus-visible {
     padding: 0.8rem 1rem;
     border-radius: var(--radius-sm);
     background: var(--bg-tertiary);
+    transition: background-color 0.2s ease;
+}
+
+.skill-card:hover {
+    background: #31405a;
 }
 
 .skill-card img,
@@ -530,11 +535,14 @@ textarea:focus-visible {
     border: 1px solid var(--border-soft);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.project-card:hover {
-    border-color: var(--border-soft-strong);
+.project-card:hover,
+.project-card:focus-within {
+    border-color: rgba(201, 196, 24, 0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px var(--shadow-soft);
 }
 
 .project-image {
@@ -913,6 +921,8 @@ textarea:focus-visible {
         transition: none !important;
     }
 
+    .project-card:hover,
+    .project-card:focus-within,
     .project-card:hover .project-image img,
     .btn-primary:hover,
     .btn-secondary:hover {
