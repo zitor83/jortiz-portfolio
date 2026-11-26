@@ -453,11 +453,15 @@ textarea:focus-visible {
    ========================================= */
 .section {
     padding: var(--space-xl) 0;
-    border-bottom: 1px solid var(--border-soft);
 }
 
-.section:last-child {
-    border-bottom: none;
+/* Franjas alternas a todo el ancho (Proyectos, Habilidades, Contacto).
+   El box-shadow extiende el fondo fuera del contenedor y clip-path lo recorta
+   en vertical: sin scroll horizontal y sin tocar el HTML. */
+.section:nth-of-type(even) {
+    background: var(--bg-band);
+    box-shadow: 0 0 0 100vmax var(--bg-band);
+    clip-path: inset(0 -100vmax);
 }
 
 .section h2 {
