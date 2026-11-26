@@ -152,28 +152,6 @@ textarea:focus-visible {
     }
 }
 
-.scroll-cue {
-    position: absolute;
-    left: 50%;
-    bottom: 2.4rem;
-    z-index: 1;
-    transform: translateX(-50%);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 4rem;
-    height: 4rem;
-    border-radius: 50%;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-soft);
-    text-decoration: none;
-    transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.scroll-cue:hover {
-    color: var(--color-accent);
-    border-color: var(--color-accent);
-}
 
 .hero-greeting {
     display: block;
@@ -1181,10 +1159,6 @@ textarea:focus-visible {
 
     .hero-actions {
         justify-content: center;
-    }
-
-    .scroll-cue {
-        display: none;
     }
 
     .cv-menu-list {
