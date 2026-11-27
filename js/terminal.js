@@ -97,6 +97,7 @@
 
         return fetch(endpoint, {
             headers: { Accept: 'application/json' },
+            cache: 'no-store', // cada ejecución va a la red y genera una traza nueva
             signal: controller ? controller.signal : undefined
         }).then(function (response) {
             if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -105,9 +106,14 @@
             var ms = Math.round(performance.now() - start);
             setStatus('live', 'HTTP 200 · ' + ms + ' ms · ' + (EN ? 'live' : 'en directo'));
             renderJson(pick(data));
+            // js/trace.js dibuja la traza a partir de los tiempos de esta petición
+            terminal.dispatchEvent(new CustomEvent('api:response', {
+                detail: { url: new URL(endpoint, location.href).href }
+            }));
         }).catch(function () {
             setStatus('cached', EN ? 'Saved response · no live connection' : 'Respuesta guardada · sin conexión en directo');
             renderJson(SNAPSHOT);
+            terminal.dispatchEvent(new CustomEvent('api:cached'));
         }).finally(function () {
             clearTimeout(timer);
         });
