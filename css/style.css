@@ -44,7 +44,7 @@ textarea:focus-visible {
 }
 
 .nav-brand {
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-weight: 700;
     font-size: 1.6rem;
     color: var(--text-primary);
@@ -66,7 +66,7 @@ textarea:focus-visible {
 
 #public-nav-list a {
     display: block;
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.45rem;
     color: var(--text-body);
     text-decoration: none;
@@ -96,7 +96,7 @@ textarea:focus-visible {
 }
 
 .lang-switch a {
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.3rem;
     font-weight: 600;
     color: var(--text-secondary);
@@ -155,16 +155,6 @@ textarea:focus-visible {
     flex-direction: column;
 }
 
-/* Fondo de estrellas (canvas) detrás del contenido del hero */
-.hero-stars {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-}
-
 .hero-section {
     position: relative;
     z-index: 1;
@@ -191,7 +181,7 @@ textarea:focus-visible {
 
 .hero-greeting {
     display: block;
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.5rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -345,7 +335,7 @@ textarea:focus-visible {
 }
 
 .cv-menu-list a span {
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.2rem;
     color: var(--text-secondary);
 }
@@ -401,7 +391,7 @@ textarea:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 0.8rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-weight: 600;
     text-decoration: none;
     border-radius: var(--radius-sm);
@@ -691,33 +681,16 @@ textarea:focus-visible {
     max-width: 80rem;
     margin: 0 auto;
     padding: 0 0 0 var(--space-m);
-    border-left: 2px solid var(--border-soft);
+    border-left: 2px solid var(--border-soft-strong);
 }
 
 .timeline-item {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius);
-    padding: var(--space-m);
-    margin-bottom: var(--space-m);
+    padding: 0.2rem 0;
+    margin-bottom: var(--space-l);
 }
 
 .timeline-item:last-child {
     margin-bottom: 0;
-}
-
-/* Punto sobre la línea */
-.timeline-item::before {
-    content: "";
-    position: absolute;
-    top: 2.8rem;
-    left: calc(-1 * var(--space-m) - 7px);
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--bg-primary);
-    border: 2px solid var(--color-accent);
 }
 
 .timeline-date {
@@ -755,7 +728,7 @@ textarea:focus-visible {
    Certificaciones (dentro de Formación)
    ========================================= */
 .subsection-title {
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.4rem;
     font-weight: 500;
     letter-spacing: 0.1em;
@@ -785,12 +758,11 @@ textarea:focus-visible {
     padding: 1.6rem 2rem;
 }
 
-.cert-card i {
+.cert-logo {
     flex-shrink: 0;
-    width: 4rem;
-    font-size: 2.6rem;
-    text-align: center;
-    color: var(--color-accent);
+    width: 3.2rem;
+    height: 3.2rem;
+    object-fit: contain;
 }
 
 .cert-name {
@@ -824,7 +796,7 @@ textarea:focus-visible {
 }
 
 .skill-group h3 {
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.4rem;
     font-weight: 500;
     letter-spacing: 0.1em;
@@ -833,49 +805,32 @@ textarea:focus-visible {
     margin-bottom: var(--space-s);
 }
 
+/* Tecnologías como chips, igual que las etiquetas de los proyectos */
 .skill-list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+    flex-wrap: wrap;
+    gap: 0.6rem;
 }
 
 .skill-card {
-    display: flex;
-    align-items: center;
-    gap: var(--space-s);
-    font-size: 1.6rem;
-    color: var(--text-primary);
-    padding: 0.8rem 1rem;
-    border-radius: var(--radius-sm);
-    background: var(--bg-tertiary);
-    transition: background-color 0.2s ease;
-}
-
-.skill-card:hover {
-    background: #31405a;
-}
-
-.skill-card img,
-.skill-icon {
-    width: 3.2rem;
-    height: 3.2rem;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-.skill-icon {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-size: 2.4rem;
-    color: var(--color-accent);
+    gap: 0.6rem;
+    font-size: 1.45rem;
+    color: var(--text-primary);
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    background: var(--bg-tertiary);
 }
 
-.skill-icon.is-spring {
-    color: #6db33f;
+.skill-card img {
+    width: 1.8rem;
+    height: 1.8rem;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 /* =========================================
@@ -921,19 +876,6 @@ textarea:focus-visible {
     border-bottom: 1px solid var(--border-soft);
 }
 
-.browser-dots {
-    display: inline-flex;
-    gap: 0.5rem;
-    flex-shrink: 0;
-}
-
-.browser-dots i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #475569;
-}
-
 .browser-url {
     flex-grow: 1;
     min-width: 0;
@@ -954,7 +896,7 @@ textarea:focus-visible {
     align-items: center;
     gap: 0.5rem;
     flex-shrink: 0;
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.1rem;
     white-space: nowrap;
     color: var(--text-secondary);
@@ -1039,7 +981,7 @@ textarea:focus-visible {
 }
 
 .tags li {
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.3rem;
     color: var(--text-body);
     background: var(--bg-tertiary);
@@ -1064,7 +1006,7 @@ textarea:focus-visible {
     align-items: center;
     gap: 0.8rem;
     padding: 1rem 1.2rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.4rem;
     color: var(--text-body);
     cursor: pointer;
@@ -1121,7 +1063,7 @@ textarea:focus-visible {
 
 .arch-layer {
     display: block;
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.1rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1149,7 +1091,7 @@ textarea:focus-visible {
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.6rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.15rem;
     color: var(--text-secondary);
     background: var(--bg-tertiary);
@@ -1335,7 +1277,7 @@ textarea:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: 0.8rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 1.6rem;
     color: var(--text-primary);
     text-decoration: none;
@@ -1535,15 +1477,6 @@ textarea:focus-visible {
 
     .timeline {
         padding-left: var(--space-s);
-    }
-
-    .timeline-item {
-        padding: 1.8rem;
-    }
-
-    .timeline-item::before {
-        left: calc(-1 * var(--space-s) - 7px);
-        top: 2.4rem;
     }
 
     .timeline-item h3 {
