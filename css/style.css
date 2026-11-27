@@ -1039,6 +1039,43 @@ textarea:focus-visible {
     border-bottom: 1px solid var(--border-soft);
 }
 
+/* Del diagrama al código: cada pieza enlaza a su archivo en GitHub */
+.arch-hint {
+    margin: 0;
+    padding: 1rem 1.2rem 0;
+    font-size: 1.25rem !important;
+    color: var(--text-secondary);
+}
+
+.code-link {
+    color: inherit;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--border-soft-strong);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.code-link::after {
+    content: "↗";
+    display: inline-block;
+    margin-left: 0.3rem;
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.code-link:hover,
+.code-link:focus-visible {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
+.code-link:hover::after,
+.code-link:focus-visible::after {
+    color: var(--color-accent);
+    transform: translate(1px, -1px);
+}
+
 .arch-flow {
     list-style: none;
     margin: 0;
