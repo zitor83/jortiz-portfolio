@@ -20,6 +20,13 @@
     };
 
     var endpoint = terminal.getAttribute('data-endpoint');
+
+    // Solo en local: ?api=http://localhost:8091 prueba la web contra un backend local.
+    // En jortiz.dev se ignora.
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.URLSearchParams) {
+        var apiOverride = new URLSearchParams(location.search).get('api');
+        if (apiOverride) endpoint = apiOverride.replace(/\/$/, '') + '/api/personal-info/1';
+    }
     var cmd = terminal.querySelector('.terminal-cmd');
     var status = terminal.querySelector('.terminal-status');
     var output = terminal.querySelector('.terminal-output code');
